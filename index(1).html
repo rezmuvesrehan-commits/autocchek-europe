@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>AutoCheck Europe</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263951;--text:#eef5ff;--muted:#9aadc4;--blue:#48a6ff;--cyan:#62d7e8;--green:#57d6a0;--yellow:#f4c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18385b 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:26px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3b9bff,#55d4e5);display:grid;place-items:center;color:#071321;font-size:22px}.tag{border:1px solid var(--line);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:12px}
+.hero{text-align:center;max-width:760px;margin:0 auto 30px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:630px}
+.search{max-width:790px;margin:30px auto 16px;background:rgba(16,29,48,.94);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 70px #0005}.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active{background:#1b3857;border-color:#397eb6;color:white}.inputrow{display:flex;gap:10px}.inputrow input{flex:1;min-width:0;background:#091525;border:1px solid #304760;border-radius:12px;padding:15px;color:white;font:inherit;outline:none;text-transform:uppercase}.inputrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #48a6ff22}.primary{border:0;border-radius:12px;padding:0 22px;background:linear-gradient(135deg,#3698ff,#42c5dc);color:#061322;font-weight:800;font:inherit;cursor:pointer}.primary:disabled{opacity:.55;cursor:not-allowed}.hint{color:var(--muted);font-size:12px;margin:11px 3px 0}.status{max-width:790px;margin:12px auto;color:var(--muted);min-height:24px;text-align:center}.status.error{color:#ff9b9b}.status.ok{color:var(--green)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:35px 0 14px}.section-title h2{margin:0;font-size:21px}.section-title span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:linear-gradient(180deg,#122238,#0e1a2b);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.card .label{font-size:12px;color:var(--muted);margin-bottom:5px}.card .value{font-size:16px;font-weight:750;overflow-wrap:anywhere}.card .sub{font-size:11px;color:var(--muted);margin-top:5px}
+.results{display:none}.results.show{display:block}.wide{grid-column:span 3}.two{grid-column:span 2}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 22px}.item{padding:9px 0;border-bottom:1px solid #263951;display:flex;justify-content:space-between;gap:12px}.item span:first-child{color:var(--muted)}.item span:last-child{text-align:right;font-weight:650;overflow-wrap:anywhere}
+.notice{border:1px solid #65512d;background:#2b2417;color:#f5d99e;border-radius:13px;padding:13px 15px;font-size:13px;margin-top:15px}.source{font-size:12px;color:var(--muted);margin-top:14px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.feature{border:1px solid var(--line);border-radius:15px;padding:17px;background:#0d1a2b}.feature b{display:block;margin:7px 0 4px}.feature p{margin:0;color:var(--muted);font-size:13px}.foot{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:var(--muted);font-size:12px;text-align:center}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.wide{grid-column:span 2}.two{grid-column:span 2}.features{grid-template-columns:1fr}.top{margin-bottom:32px}.inputrow{flex-direction:column}.primary{padding:14px}.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div>AutoCheck <span style="color:var(--cyan)">Europe</span></div></div>
+ <div class="tag">VEHICLE DATA PLATFORM</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Verificare auto într-un singur loc</div>
+ <h1>Descoperă datele<br>mașinii tale.</h1>
+ <p>Introdu seria VIN pentru a decoda informațiile tehnice disponibile. Căutarea după numărul de înmatriculare este pregătită pentru integrarea registrelor naționale.</p>
+</section>
+<section class="search">
+ <div class="tabs">
+  <button class="tab active" id="vinTab" onclick="setMode('vin')">Serie VIN</button>
+  <button class="tab" id="plateTab" onclick="setMode('plate')">Număr înmatriculare</button>
+ </div>
+ <div class="inputrow">
+  <input id="query" maxlength="25" autocomplete="off" placeholder="Introdu seria VIN (17 caractere)" aria-label="Serie VIN">
+  <button class="primary" id="searchBtn" onclick="searchVehicle()">Verifică vehiculul&nbsp; →</button>
+ </div>
+ <div class="hint" id="hint">Exemplu: 17 caractere, fără literele I, O și Q.</div>
+</section>
+<div class="status" id="status" role="status"></div>
+
+<section class="results" id="results">
+ <div class="section-title"><h2 id="vehicleTitle">Fișa vehiculului</h2><span id="vinShown"></span></div>
+ <div class="grid" id="summary"></div>
+ <div class="section-title"><h2>Date tehnice</h2><span>Sursa: decodor VIN</span></div>
+ <div class="card wide"><div class="list" id="technical"></div></div>
+ <div class="section-title"><h2>Dotări și caracteristici</h2><span>Doar informații confirmate</span></div>
+ <div class="grid" id="equipment"></div>
+ <div class="notice" id="limitations"></div>
+ <div class="section-title"><h2>Istoric și verificări</h2><span>Surse externe disponibile</span></div>
+ <div class="grid">
+  <div class="card"><div class="label">Kilometraj</div><div class="value">Date indisponibile automat</div><div class="sub">Necesită registru național sau documente.</div></div>
+  <div class="card"><div class="label">Daune / accidente</div><div class="value">Nu există date conectate</div><div class="sub">Absența datelor nu înseamnă lipsa daunelor.</div></div>
+  <div class="card"><div class="label">Inspecții tehnice</div><div class="value">Verificare în funcție de țară</div><div class="sub">Unele registre cer numărul de înmatriculare.</div></div>
+  <div class="card"><div class="label">Rechemări în service</div><div class="value">Nu sunt verificate aici</div><div class="sub">Baza NHTSA este pentru piața SUA.</div></div>
+  <div class="card"><div class="label">Furt / statut juridic</div><div class="value">Necesită registru oficial</div><div class="sub">Nu există o bază publică unică pentru toată Europa.</div></div>
+  <div class="card"><div class="label">Țara de înmatriculare</div><div class="value">Nu poate fi stabilită sigur din VIN</div><div class="sub">VIN-ul identifică producătorul/regiunea, nu înmatricularea curentă.</div></div>
+ </div>
+ <div class="source" id="source"></div>
+</section>
+
+<div class="section-title"><h2>Ce poți verifica</h2><span>Platformă în dezvoltare</span></div>
+<div class="features">
+ <div class="feature">🔎<b>Decodare VIN</b><p>Marcă, model, an și date tehnice returnate de sursa de decodare.</p></div>
+ <div class="feature">⚙️<b>Configurație</b><p>Dotările sunt afișate numai când există date confirmate pentru vehicul.</p></div>
+ <div class="feature">🌍<b>Surse europene</b><p>Pregătit pentru conectarea registrelor naționale, în limitele accesului lor.</p></div>
+</div>
+<footer class="foot">AutoCheck Europe · Proiect personal · Datele pot fi incomplete și trebuie verificate cu documentele vehiculului.</footer>
+</div>
+<script>
+let mode='vin';
+function setMode(m){
+ mode=m;
+ document.getElementById('vinTab').classList.toggle('active',m==='vin');
+ document.getElementById('plateTab').classList.toggle('active',m==='plate');
+ const input=document.getElementById('query');
+ input.value='';
+ input.placeholder=m==='vin'?'Introdu seria VIN (17 caractere)':'Introdu numărul de înmatriculare';
+ input.maxLength=m==='vin'?25:15;
+ document.getElementById('hint').textContent=m==='vin'?'Exemplu: 17 caractere, fără literele I, O și Q.':'Introdu numărul exact. Căutarea automată europeană după număr necesită acces la registrul țării.';
+ document.getElementById('results').classList.remove('show');
+ setStatus('');
+}
+function setStatus(msg,type=''){const el=document.getElementById('status');el.className='status '+type;el.innerHTML=msg;}
+function clean(v){return (v||'').trim()||'Informație indisponibilă';}
+async function searchVehicle(){
+ const value=document.getElementById('query').value.trim().toUpperCase();
+ document.getElementById('results').classList.remove('show');
+ if(!value){setStatus('Introdu mai întâi o valoare pentru căutare.','error');return;}
+ if(mode==='plate'){
+  setStatus('Căutarea după numărul de înmatriculare nu poate interoga automat toate registrele europene. Fiecare țară are reguli și sisteme diferite. Această funcție necesită integrarea unor surse autorizate.','error');
+  return;
+ }
+ if(value.length!==17 || /[IOQ]/.test(value)){setStatus('VIN-ul trebuie să aibă 17 caractere și să nu conțină I, O sau Q.','error');return;}
+ const btn=document.getElementById('searchBtn');btn.disabled=true;setStatus('<span class="spinner"></span>Se caută datele VIN...');
+ try{
+  const url='https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/'+encodeURIComponent(value)+'?format=json';
+  const response=await fetch(url);
+  if(!response.ok) throw new Error('Serviciul de decodare nu a răspuns.');
+  const data=await response.json();
+  const d=data.Results && data.Results[0];
+  if(!d) throw new Error('Nu au fost returnate date pentru acest VIN.');
+  const fields=[
+   ['Producător',d.Make],['Model',d.Model],['An model',d.ModelYear],['Serie / versiune',d.Trim],
+   ['Tip caroserie',d.BodyClass],['Tip vehicul',d.VehicleType],['Motor',d.EngineModel],
+   ['Cilindree',d.DisplacementL?d.DisplacementL+' L':d.DisplacementCC?d.DisplacementCC+' cm³':''],
+   ['Cilindri',d.EngineCylinders],['Combustibil',d.FuelTypePrimary],['Putere',d.EngineHP?d.EngineHP+' CP':''],
+   ['Transmisie',d.TransmissionStyle],['Tracțiune',d.DriveType],['Număr uși',d.Doors],
+   ['Număr locuri',d.NumberOfSeats],['Țara de fabricație',d.PlantCountry],['Uzina',d.PlantCompany],
+   ['Tip frâne',d.BrakeSystemType],['ABS',d.ABS],['Airbag frontal',d.AirBagLocFront]
+  ];
+  const make=clean(d.Make), model=clean(d.Model);
+  document.getElementById('vehicleTitle').textContent=(make!=='Informație indisponibilă'?make+' ':'')+(model!=='Informație indisponibilă'?model:'')||'Fișa vehiculului';
+  document.getElementById('vinShown').textContent='VIN: '+value;
+  const summary=[['Marcă',d.Make],['Model',d.Model],['An model',d.ModelYear]];
+  document.getElementById('summary').innerHTML=summary.map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="value">${clean(x[1])}</div></div>`).join('');
+  document.getElementById('technical').innerHTML=fields.map(x=>`<div class="item"><span>${x[0]}</span><span>${clean(x[1])}</span></div>`).join('');
+  const equip=[['Siguranță','ABS: '+clean(d.ABS)],['Airbaguri','Față: '+clean(d.AirBagLocFront)],['Caroserie',clean(d.BodyClass)],['Uși',clean(d.Doors)],['Locuri',clean(d.NumberOfSeats)],['Tip combustibil',clean(d.FuelTypePrimary)]];
+  document.getElementById('equipment').innerHTML=equip.map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
+  document.getElementById('limitations').textContent='Atenție: decodorul NHTSA este orientat în principal spre vehiculele destinate pieței SUA. Pentru vehicule europene, unele câmpuri pot lipsi sau pot fi incorecte. Lista completă a opțiunilor montate din fabrică nu este furnizată în mod obișnuit de acest serviciu.';
+  document.getElementById('source').textContent='Sursă decodare: NHTSA vPIC (Statele Unite) · Datele sunt returnate de serviciul extern și nu reprezintă un raport complet de istoric.';
+  document.getElementById('results').classList.add('show');
+  setStatus('Decodarea s-a încheiat. Verifică atent câmpurile disponibile.','ok');
+ }catch(e){setStatus('Nu am putut obține datele: '+e.message+'. Verifică internetul și VIN-ul.','error');}
+ finally{btn.disabled=false;}
+}
+document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')searchVehicle();});
+</script>
+</body></html>
